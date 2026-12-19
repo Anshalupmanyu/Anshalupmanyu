@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="204" viewBox="0 0 960 204" role="img" aria-label="Hey, I'm Anshal. DevOps, SRE and Platform Engineering">
+ <defs>
+  <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#091525"/><stop offset="1" stop-color="#102c47"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#69ccff" stroke-opacity=".1"/></pattern>
+  <linearGradient id="pulse"><stop stop-color="#38bdf8" stop-opacity="0"/><stop offset=".38" stop-color="#38bdf8"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+ </defs>
+ <rect width="960" height="204" rx="16" fill="url(#bg)"/>
+ <rect width="960" height="204" rx="16" fill="url(#grid)"/>
+ <g font-family="Consolas, monospace" font-size="17" fill="#60e7d2"><text x="42" y="48">anshal@k3s ~ $ <tspan fill="#a6c5e3">whoami</tspan></text></g>
+ <g font-family="Segoe UI, Arial, sans-serif">
+ <text x="40" y="116" font-weight="700" font-size="54" fill="#f2f8ff">Hey, I'm Anshal</text>
+ <text x="43" y="162" font-size="25" font-weight="600" fill="#7dd3fc">DevOps  ·  SRE  ·  Platform Engineering</text>
+ </g>
+ <path d="M510 104H626L641 88L656 120L675 49L701 164L724 83L737 104H786L801 91L815 104H898" stroke="url(#pulse)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <circle cx="898" cy="104" r="14" fill="#5eead4" opacity=".14"/>
+ <circle cx="898" cy="104" r="6" fill="#5eead4"/>
+</svg>

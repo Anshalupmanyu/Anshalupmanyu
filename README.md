@@ -1,32 +1,61 @@
-# Hey, I'm Anshal 👋
+<p align="center">
+  <img src="./assets/header.svg" width="100%" alt="Hey, I'm Anshal — DevOps, SRE and Platform Engineering" />
+</p>
 
-**DevOps · Site Reliability Engineering · Platform Engineering**
+<p align="center">
+  <strong>Systems Engineer at Infosys · Bengaluru, India</strong><br>
+  Open to opportunities in DevOps, Site Reliability Engineering and Platform Engineering.
+</p>
 
-I build and break services in my Kubernetes homelab. My favorite part is figuring out how much of the investigation I can automate before someone has to open a dashboard.
+<p align="center">
+  <a href="https://www.linkedin.com/in/anshal-upmanyu/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
+  <a href="mailto:anshalupmanyuuu@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email" /></a>
+</p>
 
-[LinkedIn](https://www.linkedin.com/in/anshal-upmanyu/) · [Email](mailto:anshalupmanyuuu@gmail.com)
+## 🛠️ My tech stack
 
-## What I'm building
+**Infrastructure & containers**
+
+![Linux](https://img.shields.io/badge/Linux-293441?style=for-the-badge&logo=linux&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-1968C3?style=for-the-badge&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Helm](https://img.shields.io/badge/Helm-142B69?style=for-the-badge&logo=helm&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-7045C9?style=for-the-badge&logo=terraform&logoColor=white)
+
+**CI/CD & GitOps**
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-24292F?style=for-the-badge&logo=githubactions&logoColor=white)
+![Flux](https://img.shields.io/badge/Flux-1162A5?style=for-the-badge&logo=flux&logoColor=white)
+
+**Observability**
+
+![Prometheus](https://img.shields.io/badge/Prometheus-C54127?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-AD4800?style=for-the-badge&logo=grafana&logoColor=white)
+![Loki](https://img.shields.io/badge/Loki-273648?style=for-the-badge&logo=grafana&logoColor=white)
+![Tempo](https://img.shields.io/badge/Tempo-7540A8?style=for-the-badge&logo=grafana&logoColor=white)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?style=for-the-badge&logo=opentelemetry&logoColor=white)
+
+**Languages & backend**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-246553?style=for-the-badge&logo=gnubash&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-007D72?style=for-the-badge&logo=fastapi&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-B92720?style=for-the-badge&logo=redis&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-365B82?style=for-the-badge&logo=sql&logoColor=white)
+
+## 🚀 Featured project
 
 ### [Homelab Reliability Platform](https://github.com/Anshalupmanyu/homelab-reliability-platform)
 
-I run a FastAPI service, a Redis queue, a Python worker, and the monitoring stack on a single k3s node in WSL2. The whole lab has **7.4 GiB of RAM** to work with, so I keep a close eye on memory limits and how long I store telemetry.
+I built a Kubernetes lab on a single **k3s node with 7.4 GiB of RAM** to explore a question I keep coming back to. How much can an alert tell me before I open a dashboard?
 
-**What happens when Redis goes down?** Here's one drill you can follow through the code.
+One drill takes Redis offline while the API is still accepting jobs. When the error rate spikes, Alertmanager calls my Python incident analyzer. It pulls together Prometheus metrics, Loki logs and Kubernetes events, then suggests what to check first.
 
-1. **[Trigger the outage](https://github.com/Anshalupmanyu/homelab-reliability-platform/blob/main/chaos/trigger-redis-outage.sh)** — A Bash script scales Redis to zero, keeps sending jobs to the API, then brings Redis back.
-2. **[Catch the symptom](https://github.com/Anshalupmanyu/homelab-reliability-platform/blob/main/deploy/k8s/observability/alert-rules.yaml)** — Prometheus watches the API's 5xx rate. When the threshold is breached, Alertmanager calls my Python incident analyzer.
-3. **[Investigate the failure](https://github.com/Anshalupmanyu/homelab-reliability-platform/blob/main/services/incident-analyzer/correlator.py)** — The analyzer combines metrics, Loki logs, and Kubernetes events into a report. For this drill, it flags Redis as a likely cause and suggests checking its pods and endpoints.
+[⚡ Failure drills](https://github.com/Anshalupmanyu/homelab-reliability-platform/tree/main/chaos) · [🔎 Incident analyzer](https://github.com/Anshalupmanyu/homelab-reliability-platform/tree/main/services/incident-analyzer) · [⚙️ CI pipeline](https://github.com/Anshalupmanyu/homelab-reliability-platform/blob/main/.github/workflows/ci-pipeline.yml) · [📊 Grafana dashboard](https://github.com/Anshalupmanyu/homelab-reliability-platform/blob/main/deploy/k8s/observability/golden-signals-dashboard.yaml)
 
-I also use the lab to [simulate memory leaks, CPU throttling, and worker failures](https://github.com/Anshalupmanyu/homelab-reliability-platform/tree/main/chaos).
+---
 
-## How I run the lab
-
-| Area | Tools and implementation |
-| --- | --- |
-| Infrastructure | [Terraform and Helm](https://github.com/Anshalupmanyu/homelab-reliability-platform/tree/main/deploy/terraform) install the observability stack on Kubernetes. |
-| CI/CD | [GitHub Actions](https://github.com/Anshalupmanyu/homelab-reliability-platform/blob/main/.github/workflows/ci-pipeline.yml) runs lint checks and unit tests, then builds and publishes Docker images. [Flux](https://github.com/Anshalupmanyu/homelab-reliability-platform/blob/main/deploy/k8s/flux/gitops-sync.yaml) keeps the cluster in sync with Git. |
-| Observability | I use [Grafana](https://github.com/Anshalupmanyu/homelab-reliability-platform/blob/main/deploy/k8s/observability/golden-signals-dashboard.yaml) to explore Prometheus metrics, Loki logs, and distributed traces from OpenTelemetry and Tempo. |
-| Automation | I write [Python collectors](https://github.com/Anshalupmanyu/homelab-reliability-platform/tree/main/services/incident-analyzer/collectors) for incident reports and Bash scripts for repeatable failure drills. |
-
-If you're working on developer platforms or on-call tooling, [I'd love to compare notes](https://www.linkedin.com/in/anshal-upmanyu/). What do you wish your alerts told you before you opened a terminal?
+<p align="center">
+  Working on developer platforms, observability or infrastructure automation? <a href="https://www.linkedin.com/in/anshal-upmanyu/"><strong>Let's connect →</strong></a>
+</p>
